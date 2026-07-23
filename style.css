@@ -1,0 +1,353 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a1a;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    width: 100vw;
+    height: 100vh;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ===== OVERLAYS ===== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    background: rgba(10, 10, 30, 0.95);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.6s ease;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== START SCREEN ===== */
+.start-content {
+    text-align: center;
+    max-width: 520px;
+    padding: 40px;
+}
+
+.game-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 28px;
+    background: linear-gradient(135deg, #ff6b9d, #c44dff, #ff6b9d);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease infinite;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.game-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: #ffc0cb;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.hearts-decoration {
+    font-size: 24px;
+    margin-bottom: 32px;
+    animation: pulse 2s ease infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.api-input-group {
+    margin-bottom: 24px;
+}
+
+.api-input-group label {
+    display: block;
+    color: #b8a9c9;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.api-input-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #3d2b5a;
+    border-radius: 12px;
+    background: rgba(30, 20, 50, 0.8);
+    color: #e8d5f5;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.api-input-group input:focus {
+    border-color: #c44dff;
+    box-shadow: 0 0 20px rgba(196, 77, 255, 0.2);
+}
+
+.api-input-group input::placeholder {
+    color: #5a4a6a;
+}
+
+.api-hint {
+    color: #6a5a7a;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.pixel-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    padding: 16px 40px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff6b9d, #c44dff);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(255, 107, 157, 0.4);
+    margin-bottom: 20px;
+}
+
+.pixel-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 107, 157, 0.6);
+}
+
+.pixel-btn:active {
+    transform: translateY(0);
+}
+
+.controls-hint {
+    color: #6a5a7a;
+    font-size: 11px;
+    font-family: 'Press Start 2P', monospace;
+    line-height: 2;
+}
+
+/* ===== DIALOGUE BOX ===== */
+.dialogue-overlay {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    max-width: 90vw;
+    z-index: 90;
+    display: none;
+}
+
+.dialogue-overlay.active {
+    display: block;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateX(-50%) translateY(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+
+.dialogue-content {
+    background: linear-gradient(135deg, rgba(20, 10, 40, 0.95), rgba(40, 20, 60, 0.95));
+    border: 2px solid #c44dff;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 0 40px rgba(196, 77, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.dialogue-speaker {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    color: #ff6b9d;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.dialogue-text {
+    color: #e8d5f5;
+    font-size: 15px;
+    line-height: 1.8;
+    min-height: 40px;
+}
+
+.dialogue-continue {
+    display: block;
+    text-align: right;
+    color: #6a5a7a;
+    font-size: 10px;
+    font-family: 'Press Start 2P', monospace;
+    margin-top: 10px;
+    animation: blink 1.5s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* ===== POEM BOX ===== */
+.poem-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 95;
+    display: none;
+}
+
+.poem-overlay.active {
+    display: block;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.poem-content {
+    background: linear-gradient(135deg, rgba(15, 5, 30, 0.97), rgba(30, 15, 50, 0.97));
+    border: 2px solid #ffd700;
+    border-radius: 20px;
+    padding: 32px 40px;
+    max-width: 480px;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.3), inset 0 0 30px rgba(255, 215, 0, 0.05);
+    text-align: center;
+}
+
+.poem-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: #ffd700;
+    margin-bottom: 20px;
+}
+
+.poem-text {
+    color: #f0e6ff;
+    font-size: 16px;
+    line-height: 2;
+    font-style: italic;
+    white-space: pre-line;
+}
+
+.poem-continue {
+    display: block;
+    text-align: right;
+    color: #6a5a7a;
+    font-size: 10px;
+    font-family: 'Press Start 2P', monospace;
+    margin-top: 16px;
+    animation: blink 1.5s step-end infinite;
+}
+
+/* ===== FINAL SCREEN ===== */
+.final-content {
+    text-align: center;
+    animation: floatUp 2s ease;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.final-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 36px;
+    background: linear-gradient(135deg, #ff6b9d, #ffd700, #ff6b9d);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 2s ease infinite;
+    margin-bottom: 16px;
+}
+
+.final-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+    color: #ffc0cb;
+    margin-bottom: 24px;
+}
+
+.final-hearts {
+    font-size: 40px;
+    animation: pulse 1.5s ease infinite;
+}

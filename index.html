@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Poet &amp; The Reader — Serdar &amp; Yağmur</title>
+    <meta name="description" content="Serdar ve Yağmur'un aşk hikayesini anlatan romantik bir piksel macera oyunu.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Start Screen Overlay -->
+    <div id="start-screen" class="overlay active">
+        <div class="start-content">
+            <h1 class="game-title">The Poet &amp; The Reader</h1>
+            <p class="game-subtitle">Bir Aşk Hikayesi</p>
+            <div class="hearts-decoration">❤️ ✨ 💜 ✨ ❤️</div>
+            <div class="api-input-group">
+                <label for="api-key">Gemini API Anahtarı (opsiyonel):</label>
+                <input type="password" id="api-key" placeholder="API anahtarınızı girin...">
+                <p class="api-hint">Anahtar olmadan da oynayabilirsiniz</p>
+            </div>
+            <button id="start-btn" class="pixel-btn">Oyuna Başla ❤️</button>
+            <p class="controls-hint">🎮 Ok tuşları: Hareket | Space: Zıpla/Uç | E: Etkileşim</p>
+        </div>
+    </div>
+
+    <!-- Dialogue Overlay -->
+    <div id="dialogue-box" class="dialogue-overlay">
+        <div class="dialogue-content">
+            <span class="dialogue-speaker"></span>
+            <p class="dialogue-text"></p>
+            <span class="dialogue-continue">▼ Devam etmek için Space</span>
+        </div>
+    </div>
+
+    <!-- Poem Overlay -->
+    <div id="poem-box" class="poem-overlay">
+        <div class="poem-content">
+            <h2 class="poem-title">📜 Yağmur'un Şiiri</h2>
+            <p class="poem-text"></p>
+            <span class="poem-continue">▼ Devam etmek için Space</span>
+        </div>
+    </div>
+
+    <!-- Final Overlay -->
+    <div id="final-screen" class="overlay">
+        <div class="final-content">
+            <h1 class="final-title">Serdar &amp; Yağmur</h1>
+            <p class="final-subtitle">Sonsuza Dek ❤️</p>
+            <div class="final-hearts">💕 💖 💕</div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Music file picker (shows when autoload fails) -->
+    <div id="music-load-btn"
+        style="display:none; position:fixed; bottom:16px; right:16px; z-index:100; align-items:center; gap:8px;">
+        <label for="music-file"
+            style="cursor:pointer; background:rgba(30,15,50,0.85); color:#ffc0cb; font-family:'Press Start 2P',monospace; font-size:9px; padding:10px 14px; border:1px solid #ff6b9d; border-radius:8px; backdrop-filter:blur(8px); transition: all 0.3s; display:flex; align-items:center; gap:6px;">
+            🎵 Müzik Yükle: New West - Those Eyes
+            <input type="file" id="music-file" accept="audio/*" style="display:none">
+        </label>
+    </div>
+
+    <script src="js/audio.js"></script>
+    <script src="js/gemini.js"></script>
+    <script src="js/sprites.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/scenes/Scene1.js"></script>
+    <script src="js/scenes/Scene2.js"></script>
+    <script src="js/scenes/Scene2_5.js"></script>
+    <script src="js/scenes/Scene2_5b.js"></script>
+    <script src="js/scenes/Scene2_5c.js"></script>
+    <script src="js/scenes/Scene2_5d.js"></script>
+    <script src="js/scenes/Scene2_6.js"></script>
+    <script src="js/scenes/Scene2_6b.js"></script>
+    <script src="js/scenes/Scene2_6c.js"></script>
+    <script src="js/scenes/Scene2_7.js"></script>
+    <script src="js/scenes/Scene2_7b.js"></script>
+    <script src="js/scenes/Scene2_7c.js"></script>
+    <script src="js/scenes/Scene2_8.js"></script>
+    <script src="js/scenes/Scene2_8b.js"></script>
+    <script src="js/scenes/Scene2_8c.js"></script>
+    <script src="js/scenes/Scene2_9.js"></script>
+    <script src="js/scenes/Scene2_9b.js"></script>
+    <script src="js/scenes/Scene2_9c.js"></script>
+    <script src="js/scenes/Scene3.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Wire up music file picker
+        document.getElementById('music-file').addEventListener('change', function (e) {
+            if (e.target.files && e.target.files[0]) {
+                audio.loadMusicFromFile(e.target.files[0]);
+            }
+        });
+    </script>
+</body>
+
+</html>
